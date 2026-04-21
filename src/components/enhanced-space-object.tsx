@@ -1,10 +1,6 @@
 import { motion, useMotionValue, useSpring } from 'framer-motion';
-import { useState, useEffect, useRef, forwardRef } from 'react';
+import { useEffect, useRef, forwardRef, memo, useCallback } from 'react';
 import { cn } from '@/lib/utils';
-import { memo, useCallback } from 'react';
-import { Suspense } from 'react';
-
-import { BlackHole } from './BlackHole';
 
 interface EnhancedSpaceObjectProps {
   type: 'astronaut' | 'moon';
@@ -12,8 +8,6 @@ interface EnhancedSpaceObjectProps {
 }
 
 const EnhancedSpaceObject = memo(forwardRef<HTMLDivElement, EnhancedSpaceObjectProps>(({ type, className }, ref) => {
-  const [showBlackHole, setShowBlackHole] = useState(false);
-  
   // Viewport state with breakpoint awareness
   const viewportRef = useRef({
     width: typeof window !== 'undefined' ? window.innerWidth : 1200,
@@ -195,22 +189,8 @@ const EnhancedSpaceObject = memo(forwardRef<HTMLDivElement, EnhancedSpaceObjectP
     };
   }, [updatePosition]);
 
-  const handleReset = useCallback(() => {
-    setShowBlackHole(false);
-  }, []);
-
   return (
-    <>
-      <Suspense fallback={null}>
-        {showBlackHole && (
-          <BlackHole
-            onReset={handleReset}
-            active={false}
-            position={{ x: 0, y: 0 }}
-          />
-        )}
-      </Suspense>    
-      <motion.div
+    <motion.div
         ref={ref}
         className={cn(
           'fixed select-none flex items-center justify-center',
@@ -264,8 +244,7 @@ const EnhancedSpaceObject = memo(forwardRef<HTMLDivElement, EnhancedSpaceObjectP
             transform: 'translateY(20%)',
           }}
         /> */}
-      </motion.div>
-    </>
+    </motion.div>
   );
 }));
 

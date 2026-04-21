@@ -1,7 +1,6 @@
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Card } from '@/components/ui/card';
-// import { progressVariants } from '@/components/ui/progress';
 import {
   Code2,
   Layout,
@@ -9,7 +8,34 @@ import {
   Terminal,
   Sparkles,
 } from 'lucide-react';
-import { debounce } from 'lodash';
+
+// Native debounce implementation to replace lodash (~70KB savings)
+function useDebounce<T extends (...args: Parameters<T>) => void>(
+  callback: T,
+  delay: number
+): T {
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
+  return useCallback(
+    ((...args: Parameters<T>) => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      timeoutRef.current = setTimeout(() => {
+        callback(...args);
+      }, delay);
+    }) as T,
+    [callback, delay]
+  );
+}
 
 const skills = [
   {
@@ -105,12 +131,10 @@ export function SkillsSection() {
     }))
   })), [hoveredSkill]);
 
-  // Debounced hover handler
-  const debouncedSetHoveredSkill = useCallback(
-    debounce((skillName: string | null) => {
-      setHoveredSkill(skillName);
-    }, 50),
-    []
+  // Debounced hover handler using native implementation
+  const debouncedSetHoveredSkill = useDebounce(
+    (skillName: string | null) => setHoveredSkill(skillName),
+    50
   );
 
   return (
