@@ -188,8 +188,12 @@ export function ProjectsSection() {
               >
                 {projects.map((project, index) => (
                   <SwiperSlide key={`${project.title}-${index}`}>
-                    <motion.div variants={sharedAnimationVariants.cardVariants}>
-                      <Card className="group relative overflow-hidden border bg-background/60 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+                    <motion.div 
+                      variants={sharedAnimationVariants.cardVariants}
+                      whileHover={{ y: -4 }}
+                      transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+                    >
+                      <Card className="group relative overflow-hidden border bg-background/60 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-shadow duration-300 hover:shadow-xl hover:shadow-primary/10">
                         <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-blue-500/10" />
                         <div className="relative">
                           <div className="aspect-video w-full overflow-hidden">

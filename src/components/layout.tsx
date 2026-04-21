@@ -4,6 +4,7 @@ import {
   Menu,
   X,
   User,
+  Briefcase,
   FolderKanban,
   Trophy,
   Lightbulb,
@@ -15,6 +16,7 @@ import { Button } from '@/components/ui/button';
 import { SpaceBackground } from '@/components/space-background';
 import { SpaceObjects } from '@/components/space-objects';
 import { AboutSection } from '@/components/sections/about';
+import { ExperienceSection } from '@/components/sections/experience';
 import { ProjectsSection } from '@/components/sections/projects';
 import { AchievementsSection } from '@/components/sections/achievements';
 import { SkillsSection } from '@/components/sections/skills';
@@ -58,6 +60,7 @@ export function Layout() {
   // Memoize nav items
   const navItems = useMemo(() => [
     { href: '#about', label: 'About', icon: User },
+    { href: '#experience', label: 'Experience', icon: Briefcase },
     { href: '#projects', label: 'Projects', icon: FolderKanban },
     { href: '#achievements', label: 'Achievements', icon: Trophy },
     { href: '#skills', label: 'Skills', icon: Lightbulb },
@@ -67,6 +70,14 @@ export function Layout() {
 
   return (
     <div className="relative z-50 min-h-screen bg-background text-foreground">
+      {/* Skip to content link for accessibility */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:outline-none"
+      >
+        Skip to main content
+      </a>
+      
       <SpaceBackground />
       <SpaceObjects setIsBlackHoleActive={setIsBlackHoleActive} className="fixed inset-0 z-0" />
       
@@ -110,7 +121,7 @@ export function Layout() {
           </motion.div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
             {navItems.map((item, index) => (
               <motion.div
                 key={item.href}
@@ -254,7 +265,7 @@ export function Layout() {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className="container mx-auto max-w-screen-xl py-16 relative z-10 px-4 sm:px-6 md:px-20">
+      <main id="main-content" className="container mx-auto max-w-screen-xl py-16 relative z-10 px-4 sm:px-6 md:px-20" role="main">
         <section className="flex min-h-[calc(100vh-8rem)] items-center justify-center">
           <motion.div
             className="space-y-6 text-center"
@@ -320,6 +331,9 @@ export function Layout() {
         <div>
           <div id="about">
             <AboutSection />
+          </div>
+          <div id="experience">
+            <ExperienceSection />
           </div>
           <div id="projects">
             <ProjectsSection />
